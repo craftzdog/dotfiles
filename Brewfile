@@ -34,6 +34,7 @@ brew "apm"
 
 # React Native
 brew "watchman"
+brew "fastlane"
 
 cask "1password"
 cask "1password-cli"
