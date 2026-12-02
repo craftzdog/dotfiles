@@ -4,5 +4,4 @@
 require("keybindings")
 require("modes")
 require("lazygit")
-require("copy_mode")
 require("open_directory")
