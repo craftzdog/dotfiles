@@ -10,12 +10,15 @@ fi
 
 if [ -n "$REX_BLOCK" ] && [ -z "$TMUX" ]; then
   # rex: split anchors default to $REX_BLOCK, not the focused pane, so pass each pane explicitly
-  rex focus left -s "$REX_SESSION"
-  pane=$(rex window ls -s "$REX_SESSION" --json | jq -r --arg caller "$REX_BLOCK" \
+  rex focus right -s "$REX_SESSION"
+  editor=$(rex window ls -s "$REX_SESSION" --json | jq -r --arg caller "$REX_BLOCK" \
     '.windows[] | select([.. | .block_id? // empty] | index($caller)) | .focused_block_id')
-  pane=$(rex split -s "$REX_SESSION" -b "$pane" --split=below --ratio 30 --json | jq -r '.block_ids[0]')
-  pane=$(rex split -s "$REX_SESSION" -b "$pane" --split=right --ratio 66 --json | jq -r '.block_ids[0]')
-  rex split -s "$REX_SESSION" -b "$pane" --split=right --ratio 50 >/dev/null
+  if [ "$editor" = "$REX_BLOCK" ]; then
+    editor=$(rex split -s "$REX_SESSION" -b "$REX_BLOCK" --split=right --ratio 70 --json | jq -r '.block_ids[0]')
+  fi
+  bottom=$(rex split -s "$REX_SESSION" -b "$editor" --split=below --ratio 25 --json | jq -r '.block_ids[0]')
+  rex split -s "$REX_SESSION" -b "$bottom" --split=right --ratio 50 >/dev/null
+  rex focus -s "$REX_SESSION" "$editor"
   exit
 fi
 
