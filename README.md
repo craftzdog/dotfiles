@@ -82,6 +82,10 @@ Watch my video tutorials:
 1. [My Fish shell workflow for coding](https://www.youtube.com/watch?v=KKxhf50FIPI)
 1. [How to set up PowerShell prompt with Oh My Posh on Windows 11](https://www.youtube.com/watch?v=5-aK2_WwrmM)
 
+## License
+
+[MIT](./LICENSE)
+
 ## About me
 
 - [@inkdrop_app on X](https://twitter.com/inkdrop_app)
