@@ -8,6 +8,7 @@ customCommands:
 gui:
   mouseEvents: false
   scrollHeight: 30
+  separateStagedAndUnstagedFiles: false
 git:
   autoFetch: false
   diffRenderers:
